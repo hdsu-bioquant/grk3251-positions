@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Omics to Mechanisms – RTG 3251 · PhD positions · Heidelberg</title>
+  <meta name="description" content="15 funded PhD positions in the DFG Research Training Group 3251 “From Omics to Mechanisms” at Heidelberg University / BioQuant. Five interdisciplinary projects combining experiments, data analysis and modeling.">
+
+  <!-- Security / privacy hardening (GitHub Pages cannot set HTTP headers, so meta tags are used) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#overview" data-nav="overview">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-text"><strong>From Omics to Mechanisms</strong><small>RTG 3251 · Heidelberg</small></span>
+      </a>
+      <nav aria-label="Main">
+        <div class="tabs" role="tablist" id="tablist" aria-label="Sections"></div>
+      </nav>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="wrap noscript">
+      <p><strong>JavaScript is required</strong> to browse the projects and open the application upload. Please enable it, or write to the RTG spokesperson (see Imprint).</p>
+    </div>
+  </noscript>
+
+  <main id="main" tabindex="-1">
+
+    <!-- ======================= OVERVIEW ======================= -->
+    <section id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" class="panel" hidden>
+
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">DFG Research Training Group 3251 · Heidelberg University / BioQuant</p>
+            <h1>From <em>Omics</em><br>to <em>Mechanisms</em></h1>
+            <p class="lead">Omics data should be a <strong>starting point</strong>, not an endpoint. We train 15 doctoral researchers to generate, analyze and mechanistically interpret high-throughput data – in a closed loop of hypothesis, model and experiment.</p>
+            <ul class="facts" aria-label="Key facts">
+              <li><strong>15</strong><span>funded PhD positions</span></li>
+              <li><strong>5 × 3</strong><span>interdisciplinary triplets</span></li>
+              <li><strong>4 yrs</strong><span>funding per researcher</span></li>
+              <li><strong>2027</strong><span>start of the first cohort</span></li>
+            </ul>
+            <p class="cta-row">
+              <a class="btn btn-primary" href="#projects" data-nav="p1" id="cta-projects">Browse the five projects</a>
+              <a class="btn btn-ghost" href="#apply" data-nav="apply">How to apply</a>
+            </p>
+            <p class="deadline" id="deadline-line"></p>
+          </div>
+
+          <figure class="hero-art" aria-label="Diagram: each project is a triplet of experiments, data analysis and modeling working in a feedback loop">
+            <svg viewBox="0 0 420 420" role="img" aria-hidden="true">
+              <defs>
+                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="svg-arrow"/></marker>
+              </defs>
+              <circle cx="210" cy="215" r="150" class="svg-ring"/>
+              <path d="M 262 70 A 150 150 0 0 1 345 290" class="svg-loop" marker-end="url(#arr)"/>
+              <path d="M 305 340 A 150 150 0 0 1 120 340" class="svg-loop" marker-end="url(#arr)"/>
+              <path d="M 75 290 A 150 150 0 0 1 158 70" class="svg-loop" marker-end="url(#arr)"/>
+              <g class="node node-exp"><circle cx="210" cy="65" r="52"/><text x="210" y="61" text-anchor="middle">Experiments</text><text x="210" y="79" text-anchor="middle" class="sub">PhD #1</text></g>
+              <g class="node node-dat"><circle cx="340" cy="290" r="52"/><text x="340" y="286" text-anchor="middle">Data analysis</text><text x="340" y="304" text-anchor="middle" class="sub">PhD #2</text></g>
+              <g class="node node-mod"><circle cx="80" cy="290" r="52"/><text x="80" y="286" text-anchor="middle">Modeling</text><text x="80" y="304" text-anchor="middle" class="sub">PhD #3</text></g>
+              <text x="210" y="205" text-anchor="middle" class="center-big">Omics</text>
+              <text x="210" y="228" text-anchor="middle" class="center-small">hypothesis · model · validation</text>
+            </svg>
+          </figure>
+        </div>
+      </div>
+
+      <div class="wrap">
+
+        <section class="block" aria-labelledby="h-concept">
+          <h2 id="h-concept">The idea</h2>
+          <div class="cols-2">
+            <p>High-throughput technologies have made omics data cheap and abundant – but robust, reproducible statistics and mechanistic interpretation have not kept pace, and neither has the number of scientists trained to do both. This Research Training Group closes that gap with a concept built around methods rather than a single biological system.</p>
+            <p>Each of the five projects is a <strong>triplet</strong>: one doctoral researcher runs the experiments, one analyzes the data with state-of-the-art statistics and machine learning, and one builds mechanistic models. Together they generate hypotheses, which the experimentalist then tests – again and again. The five triplets span bacteria, viruses, mammalian cells, organoids and animal models.</p>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h-projects">
+          <h2 id="h-projects">Five projects, fifteen positions</h2>
+          <div class="project-grid" id="project-cards"></div>
+        </section>
+
+        <section class="block" aria-labelledby="h-train">
+          <h2 id="h-train">What you get</h2>
+          <div class="cards-3">
+            <article class="card"><h3>A tailored qualification programme</h3><p>Deep training in your own discipline and solid basics in the other two – experiments, data analysis and modeling – about 20 ECTS over four years, in an Individual Qualification Plan you shape yourself.</p></article>
+            <article class="card"><h3>Three supervisors, one committee</h3><p>Every researcher is advised by a Thesis Advisory Committee of the triplet’s PIs plus one PI from another triplet, with an optional career mentor from the whole group.</p></article>
+            <article class="card"><h3>An excellent environment</h3><p>The group is based at BioQuant, Heidelberg University’s centre for the quantitative analysis of molecular and cellular systems, with partners at DKFZ and EMBL. Research stays abroad (4–8 weeks) are supported.</p></article>
+            <article class="card"><h3>FAIR, reproducible science</h3><p>All researchers are trained in FAIR data management, reproducible workflows and open code – skills that transfer to any later project.</p></article>
+            <article class="card"><h3>Careers in academia and industry</h3><p>Mentoring for both paths, including start-up advice, plus Heidelberg’s Graduate Academy and skills courses.</p></article>
+            <article class="card"><h3>Equity and family support</h3><p>We aim for a diverse cohort and support family commitments, including childcare subsidies and technician support during pregnancy and early parenthood.</p></article>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h-select">
+          <h2 id="h-select">Selection</h2>
+          <ol class="steps">
+            <li><strong>Written application</strong> – via the secure upload for the position you choose.</li>
+            <li><strong>Screening</strong> – by the PIs of the triplet; short-listed candidates are invited.</li>
+            <li><strong>Selection symposium</strong> – a joint event where all PIs score written application, presentation and discussion.</li>
+            <li><strong>Decision</strong> – the main supervisor of the position makes the final selection.</li>
+          </ol>
+          <p class="note">You are welcome to apply to more than one position. Upload your documents separately for each one.</p>
+        </section>
+
+        <section class="block" aria-labelledby="h-people">
+          <h2 id="h-people">Spokespersons</h2>
+          <div class="cards-3" id="spokes"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- project panels are generated by app.js -->
+    <div id="project-panels"></div>
+
+    <!-- ======================= APPLY ======================= -->
+    <section id="panel-apply" role="tabpanel" aria-labelledby="tab-apply" class="panel" hidden>
+      <div class="wrap narrow">
+        <header class="page-head">
+          <p class="eyebrow">Application</p>
+          <h1 class="h1-sm">How to apply</h1>
+          <p class="lead">Applications are made online, per position. You upload your documents as PDF files to a secure folder at Heidelberg University – no account needed, and nothing is stored on this website.</p>
+        </header>
+
+        <section class="block">
+          <h2>1 · Choose a position</h2>
+          <p>Open a project tab, read the three position descriptions and press <em>Apply</em> on the one that fits you. Each position has its own reference code (for example <code>P1-DAT</code>).</p>
+          <div class="chips" id="apply-chips"></div>
+        </section>
+
+        <section class="block">
+          <h2>2 · Prepare your PDFs</h2>
+          <ul class="docs" id="docs-list"></ul>
+          <p class="note"><strong>Only PDF files</strong>, each preferably below 10 MB. Please do not include a photograph, date of birth, marital status, religion, health information or other sensitive personal data – we do not need it for the selection.</p>
+          <p><strong>File names</strong> – please use this pattern so that your documents can be matched to you and your position:</p>
+          <p class="code-line"><code>Lastname_Firstname_<span>P1-DAT</span>_CV.pdf</code></p>
+          <p class="note">Use only letters, digits, hyphens and underscores. If you prefer, you may merge everything into one PDF named <code>Lastname_Firstname_P1-DAT_Application.pdf</code>.</p>
+        </section>
+
+        <section class="block">
+          <h2>3 · Upload</h2>
+          <p>The <em>Apply</em> button opens a short checklist and privacy notice. After you confirm, you are taken to the upload page of Heidelberg University’s <strong>heiBOX</strong> service (hosted by the university computing centre in Germany). You can only upload – you cannot see other applicants’ files.</p>
+          <p>After the upload, you will not receive an automatic receipt. If you would like a confirmation, send a short e-mail with your reference code to <a id="mail-link" href="#"></a>.</p>
+        </section>
+
+        <section class="block">
+          <h2>Your data</h2>
+          <p>We process your application only for the selection procedure of RTG 3251. Details, your rights and retention periods are in the <a href="datenschutz.html">privacy notice</a> (Datenschutzerklärung). This website sets no cookies and loads nothing from third-party servers.</p>
+        </section>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <div>
+        <strong>RTG 3251 “From Omics to Mechanisms”</strong><br>
+        Heidelberg University · BioQuant · funded by the Deutsche Forschungsgemeinschaft (DFG)
+      </div>
+      <nav class="foot-links" aria-label="Legal">
+        <a href="impressum.html">Imprint · Impressum</a>
+        <a href="datenschutz.html">Privacy · Datenschutz</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ======================= APPLY DIALOG ======================= -->
+  <dialog id="apply-dialog" aria-labelledby="dlg-title">
+    <form method="dialog" class="dlg">
+      <button class="dlg-close" value="cancel" aria-label="Close dialog">×</button>
+      <p class="eyebrow" id="dlg-code"></p>
+      <h2 id="dlg-title"></h2>
+      <p class="dlg-sub" id="dlg-sub"></p>
+
+      <h3>Before you continue</h3>
+      <ul class="check" id="dlg-docs"></ul>
+      <p class="dlg-file">Name your files like this: <code id="dlg-filename"></code></p>
+
+      <div class="ack">
+        <label class="ack-row">
+          <input type="checkbox" id="ack-privacy">
+          <span>I have read the <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">privacy notice</a> and understand that my documents will be stored on Heidelberg University’s heiBOX and made available to the selection committee of RTG 3251 – including members at partner institutions.</span>
+        </label>
+        <label class="ack-row">
+          <input type="checkbox" id="ack-data">
+          <span>My files are PDFs and contain no data I do not want to share, such as photograph, health or religious information.</span>
+        </label>
+      </div>
+
+      <p class="dlg-status" id="dlg-status" role="status"></p>
+
+      <div class="dlg-actions">
+        <button class="btn btn-ghost" value="cancel">Cancel</button>
+        <a class="btn btn-primary is-disabled" id="dlg-go" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Continue to secure upload ↗</a>
+      </div>
+      <p class="tiny">Opens heiBOX (heibox.uni-heidelberg.de) in a new tab. No personal data is sent from this page.</p>
+    </form>
+  </dialog>
+</body>
+</html>
