@@ -11,7 +11,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light">
 
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/data.js" defer></script>
   <script src="assets/app.js" defer></script>
@@ -21,19 +21,32 @@
 
   <header class="top">
     <div class="wrap top-inner">
+      <button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
       <a class="brand" href="#overview" data-nav="overview">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span class="brand-text"><strong>From Omics to Mechanisms</strong><small>RTG 3251 · Heidelberg</small></span>
+        <img src="assets/img/grk-logo.png" alt="" width="52" height="53">
+        <span class="brand-text"><strong>From Omics to Mechanisms</strong><small>Research Training Group 3251</small></span>
       </a>
-      <nav aria-label="Main">
-        <div class="tabs" role="tablist" id="tablist" aria-label="Sections"></div>
-      </nav>
+      <!-- University logo position (top right). Replace the text with the official logo file, see README. -->
+      <a class="uni" href="https://www.uni-heidelberg.de/en" rel="noopener noreferrer">
+        <span class="uni-name">Universität<br>Heidelberg</span>
+      </a>
+    </div>
+    <nav class="mainnav" aria-label="Main">
+      <div class="wrap"><div class="tabs" role="tablist" id="tablist" aria-label="Sections"></div></div>
+    </nav>
+    <div class="menu" id="menu" hidden>
+      <div class="wrap">
+        <ul id="menu-list"></ul>
+        <p><a href="impressum.html">Imprint</a> · <a href="datenschutz.html">Privacy</a></p>
+      </div>
     </div>
   </header>
 
+  <a class="flag" href="mailto:jobs.grimmlab@bioquant.uni-heidelberg.de" aria-label="Contact by e-mail"><span aria-hidden="true">✉</span> Contact</a>
+
   <noscript>
     <div class="wrap noscript">
-      <p><strong>JavaScript is required</strong> to browse the projects and open the application upload. Please enable it, or write to the RTG spokesperson (see Imprint).</p>
+      <p><strong>JavaScript is required</strong> to browse the projects and choose positions. Please enable it, or write to <a href="mailto:jobs.grimmlab@bioquant.uni-heidelberg.de">jobs.grimmlab@bioquant.uni-heidelberg.de</a>.</p>
     </div>
   </noscript>
 
@@ -48,6 +61,7 @@
             <p class="eyebrow">DFG Research Training Group 3251 · Heidelberg University / BioQuant</p>
             <h1>From <em>Omics</em><br>to <em>Mechanisms</em></h1>
             <p class="lead">Omics data should be a <strong>starting point</strong>, not an endpoint. We train 15 doctoral researchers to generate, analyze and mechanistically interpret high-throughput data – in a closed loop of hypothesis, model and experiment.</p>
+            <ul class="legend" aria-label="Colour key"><li class="role-EXP">Experimental</li><li class="role-DAT">Data analysis</li><li class="role-MOD">Modeling</li></ul>
             <ul class="facts" aria-label="Key facts">
               <li><strong>15</strong><span>funded PhD positions</span></li>
               <li><strong>5 × 3</strong><span>interdisciplinary triplets</span></li>
@@ -61,21 +75,8 @@
             <p class="deadline" id="deadline-line"></p>
           </div>
 
-          <figure class="hero-art" aria-label="Diagram: each project is a triplet of experiments, data analysis and modeling working in a feedback loop">
-            <svg viewBox="0 0 420 420" role="img" aria-hidden="true">
-              <defs>
-                <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="svg-arrow"/></marker>
-              </defs>
-              <circle cx="210" cy="215" r="150" class="svg-ring"/>
-              <path d="M 262 70 A 150 150 0 0 1 345 290" class="svg-loop" marker-end="url(#arr)"/>
-              <path d="M 305 340 A 150 150 0 0 1 120 340" class="svg-loop" marker-end="url(#arr)"/>
-              <path d="M 75 290 A 150 150 0 0 1 158 70" class="svg-loop" marker-end="url(#arr)"/>
-              <g class="node node-exp"><circle cx="210" cy="65" r="52"/><text x="210" y="61" text-anchor="middle">Experiments</text><text x="210" y="79" text-anchor="middle" class="sub">PhD #1</text></g>
-              <g class="node node-dat"><circle cx="340" cy="290" r="52"/><text x="340" y="286" text-anchor="middle">Data analysis</text><text x="340" y="304" text-anchor="middle" class="sub">PhD #2</text></g>
-              <g class="node node-mod"><circle cx="80" cy="290" r="52"/><text x="80" y="286" text-anchor="middle">Modeling</text><text x="80" y="304" text-anchor="middle" class="sub">PhD #3</text></g>
-              <text x="210" y="205" text-anchor="middle" class="center-big">Omics</text>
-              <text x="210" y="228" text-anchor="middle" class="center-small">hypothesis · model · validation</text>
-            </svg>
+          <figure class="hero-art">
+            <img src="assets/img/grk-concept.png" width="735" height="767" alt="Concept of RTG 3251: five projects (P1 DECON: Rippe, Herrmann, Höfer; P2 REVIVE: Bischofs, Anders, Sahle; P3 ViroVecFit: Gölz, Grimm, Graw; P4 SubCellPro: Saka, Schapiro, Velten; P5 RNAPheno: Starkuvienė-Erfle, Grimm, Kallenberger), each combining experiments (green), data analysis (blue) and modeling (grey).">
           </figure>
         </div>
       </div>
@@ -110,12 +111,12 @@
         <section class="block" aria-labelledby="h-select">
           <h2 id="h-select">Selection</h2>
           <ol class="steps">
-            <li><strong>Written application</strong> – via the secure upload for the position you choose.</li>
+            <li><strong>Written application</strong> – one e-mail to the central application address, naming the positions you apply for.</li>
             <li><strong>Screening</strong> – by the PIs of the triplet; short-listed candidates are invited.</li>
             <li><strong>Selection symposium</strong> – a joint event where all PIs score written application, presentation and discussion.</li>
             <li><strong>Decision</strong> – the main supervisor of the position makes the final selection.</li>
           </ol>
-          <p class="note">You are welcome to apply to more than one position. Upload your documents separately for each one.</p>
+          <p class="note">You are welcome to apply to more than one position. Send one application and list all position codes.</p>
         </section>
 
         <section class="block" aria-labelledby="h-people">
@@ -130,32 +131,39 @@
 
     <!-- ======================= APPLY ======================= -->
     <section id="panel-apply" role="tabpanel" aria-labelledby="tab-apply" class="panel" hidden>
-      <div class="wrap narrow">
-        <header class="page-head">
+      <div class="phead">
+        <div class="wrap narrow">
           <p class="eyebrow">Application</p>
           <h1 class="h1-sm">How to apply</h1>
-          <p class="lead">Applications are made online, per position. You upload your documents as PDF files to a secure folder at Heidelberg University – no account needed, and nothing is stored on this website.</p>
-        </header>
-
+          <p class="lead">All applications are sent by e-mail to one central address: <a data-mail href="#"></a>. Please indicate which projects and positions you are applying for.</p>
+        </div>
+      </div>
+      <div class="wrap narrow">
         <section class="block">
-          <h2>1 · Choose a position</h2>
-          <p>Open a project tab, read the three position descriptions and press <em>Apply</em> on the one that fits you. Each position has its own reference code (for example <code>P1-DAT</code>).</p>
-          <div class="chips" id="apply-chips"></div>
+          <h2>1 · Choose your positions</h2>
+          <p>Select one or more. Each position has its own code (for example <code>P1-DAT</code>).</p>
+          <div class="picker" id="picker"></div>
         </section>
 
         <section class="block">
-          <h2>2 · Prepare your PDFs</h2>
+          <h2>2 · Prepare your PDF</h2>
           <ul class="docs" id="docs-list"></ul>
-          <p class="note"><strong>Only PDF files</strong>, each preferably below 10 MB. Please do not include a photograph, date of birth, marital status, religion, health information or other sensitive personal data – we do not need it for the selection.</p>
-          <p><strong>File names</strong> – please use this pattern so that your documents can be matched to you and your position:</p>
-          <p class="code-line"><code>Lastname_Firstname_<span>P1-DAT</span>_CV.pdf</code></p>
-          <p class="note">Use only letters, digits, hyphens and underscores. If you prefer, you may merge everything into one PDF named <code>Lastname_Firstname_P1-DAT_Application.pdf</code>.</p>
+          <p>Please merge everything into <strong>one PDF</strong>, preferably below 10 MB, named:</p>
+          <p class="code-line"><code>Lastname_Firstname_Application.pdf</code></p>
+          <p class="note">Please do not include a photograph, date of birth, marital status, religion, health information or other sensitive personal data. We do not need it for the selection.</p>
         </section>
 
         <section class="block">
-          <h2>3 · Upload</h2>
-          <p>The <em>Apply</em> button opens a short checklist and privacy notice. After you confirm, you are taken to the upload page of Heidelberg University’s <strong>heiBOX</strong> service (hosted by the university computing centre in Germany). You can only upload – you cannot see other applicants’ files.</p>
-          <p>After the upload, you will not receive an automatic receipt. If you would like a confirmation, send a short e-mail with your reference code to <a id="mail-link" href="#"></a>.</p>
+          <h2>3 · Send your e-mail</h2>
+          <p>Subject line:</p>
+          <p class="code-line"><code id="subject"></code></p>
+          <label class="ack-row">
+            <input type="checkbox" id="ack-privacy">
+            <span>I have read the <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">privacy notice</a> and understand that my documents will be made available to the selection committee of RTG 3251, including members at partner institutions.</span>
+          </label>
+          <p class="send-row"><a class="btn btn-primary is-disabled" id="send" href="#apply" aria-disabled="true">Compose application e-mail</a></p>
+          <p class="tiny" id="status" role="status"></p>
+          <p class="note">The button opens your e-mail program with address, subject and text filled in. <strong>Attach your PDF yourself.</strong> If nothing opens, write to <a data-mail href="#"></a> and copy the subject line above.</p>
         </section>
 
         <section class="block">
@@ -168,49 +176,27 @@
   </main>
 
   <footer class="foot">
+    <div class="partners">
+      <div class="wrap">
+        <img src="assets/img/ukhd-logo.png" alt="Universitätsklinikum Heidelberg" width="91" height="91">
+        <img src="assets/img/grk-logo.png" alt="RTG 3251 logo" width="80" height="81">
+      </div>
+    </div>
     <div class="wrap foot-inner">
       <div>
-        <strong>RTG 3251 “From Omics to Mechanisms”</strong><br>
-        Heidelberg University · BioQuant · funded by the Deutsche Forschungsgemeinschaft (DFG)
+        <h2>RTG 3251</h2>
+        <p>“From Omics to Mechanisms”<br>Heidelberg University · BioQuant<br>Funded by the Deutsche Forschungsgemeinschaft (DFG)</p>
       </div>
-      <nav class="foot-links" aria-label="Legal">
-        <a href="impressum.html">Imprint · Impressum</a>
-        <a href="datenschutz.html">Privacy · Datenschutz</a>
-      </nav>
+      <nav aria-label="Footer"><h2>Sections</h2><ul id="foot-nav"></ul></nav>
+      <div>
+        <h2>Contact</h2>
+        <p>BioQuant<br>Im Neuenheimer Feld 267<br>69120 Heidelberg<br><a data-mail href="#"></a></p>
+      </div>
+    </div>
+    <div class="wrap legal-bar">
+      <a href="impressum.html">Imprint · Impressum</a>
+      <a href="datenschutz.html">Privacy · Datenschutz</a>
     </div>
   </footer>
-
-  <!-- ======================= APPLY DIALOG ======================= -->
-  <dialog id="apply-dialog" aria-labelledby="dlg-title">
-    <form method="dialog" class="dlg">
-      <button class="dlg-close" value="cancel" aria-label="Close dialog">×</button>
-      <p class="eyebrow" id="dlg-code"></p>
-      <h2 id="dlg-title"></h2>
-      <p class="dlg-sub" id="dlg-sub"></p>
-
-      <h3>Before you continue</h3>
-      <ul class="check" id="dlg-docs"></ul>
-      <p class="dlg-file">Name your files like this: <code id="dlg-filename"></code></p>
-
-      <div class="ack">
-        <label class="ack-row">
-          <input type="checkbox" id="ack-privacy">
-          <span>I have read the <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">privacy notice</a> and understand that my documents will be stored on Heidelberg University’s heiBOX and made available to the selection committee of RTG 3251 – including members at partner institutions.</span>
-        </label>
-        <label class="ack-row">
-          <input type="checkbox" id="ack-data">
-          <span>My files are PDFs and contain no data I do not want to share, such as photograph, health or religious information.</span>
-        </label>
-      </div>
-
-      <p class="dlg-status" id="dlg-status" role="status"></p>
-
-      <div class="dlg-actions">
-        <button class="btn btn-ghost" value="cancel">Cancel</button>
-        <a class="btn btn-primary is-disabled" id="dlg-go" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Continue to secure upload ↗</a>
-      </div>
-      <p class="tiny">Opens heiBOX (heibox.uni-heidelberg.de) in a new tab. No personal data is sent from this page.</p>
-    </form>
-  </dialog>
 </body>
 </html>

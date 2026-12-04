@@ -4,24 +4,21 @@ Static site (HTML/CSS/JS, no build step, no dependencies) for GitHub Pages.
 
 * **Overview** tab – the RTG, the triplet concept, the five projects, training programme, selection, spokespersons
 * **P1–P5** tabs – project summary, the three PIs, the three PhD positions (experimental / data analysis / modeling)
-* **How to apply** tab + **Apply dialog** per position – checklist, file-naming rule, privacy acknowledgement, then a link to a heiBOX upload folder
+* **How to apply** tab – position selection (several possible), required documents, privacy acknowledgement, then a pre-filled e-mail to the central application address
 * `impressum.html`, `datenschutz.html` – legal templates (German + English)
 
 All content and settings are in **`assets/data.js`**.
 
-## 1. Set up the 15 heiBOX upload links
+## 1. Applications by e-mail
 
-Applications are uploaded to Heidelberg's heiBOX (Seafile); nothing is stored on this website.
+All applications go to `jobs.grimmlab@bioquant.uni-heidelberg.de` (`applicationEmail` in `assets/data.js`; the address also appears in `index.html` and `datenschutz.html`). Applicants tick one or more positions; the codes are written into the subject line (`Application RTG 3251: P1-DAT, P3-MOD`), which can be used for mail filters. The attachment has to be added by the applicant. Before going live: check the mailbox exists, accepts attachments of about 10 MB, and is readable only by the people who need it.
 
-1. In heiBOX create a library (e.g. `GRK3251-Applications`) with one folder per position: `P1-EXP`, `P1-DAT`, `P1-MOD`, … `P5-MOD` (15 folders).
-2. For each folder: **Share → Upload Link** (not "Download Link"). Choose:
-   * **Expiration**: the application deadline (+ a few days)
-   * **Password**: optional – a password adds little for a public posting; skip it unless you want to give it out in the advert
-3. Paste each link into `assets/data.js` at the matching position (`upload: "https://heibox.uni-heidelberg.de/u/d/…/"`). Links must be on `heibox.uni-heidelberg.de`; the site refuses any other host.
-4. Applicants can only upload; they cannot see or list other files. Seafile renames duplicates automatically.
-5. Restrict **access to the library** to the selection committee only (needs a heiBOX group). Use the library, not individual PIs' personal libraries, so that deletion after the retention period is one action.
+## Design
 
-Caveats: heiBOX cannot enforce "PDF only" or file size, and sends no receipt to applicants. The site asks for PDFs with a naming pattern (`Lastname_Firstname_P1-DAT_CV.pdf`). Please check with the URZ whether upload-link storage quotas fit ~15 × (many applicants).
+* Follows Heidelberg University's corporate design as far as published: house red `#C61826`, sand `#F4F1EA`, Arial as web font, university logo position top right with the group name to its left, burger menu top left, horizontal navigation, contact flag, full footer navigation.
+* Role colours from the RTG logo: experimental green `#72B647`, data analysis blue `#2E7CA2`, modeling grey `#404A4C`.
+* **University logo:** the top right currently holds the name as text. Get the official file (or a combined logo) from corporatedesign@rektorat.uni-heidelberg.de, save it as `assets/img/uni-logo.svg` and replace `<span class="uni-name">…</span>` with `<img src="assets/img/uni-logo.svg" alt="Universität Heidelberg" height="56">` in the three HTML files.
+* Images used by the site are in `assets/img/`. `_backup_v1/` holds the previous version (excluded from git).
 
 ## 2. Publish on GitHub Pages
 
@@ -44,7 +41,7 @@ Built in:
 
 * No cookies, no local storage, no analytics, no external fonts/scripts/CDNs/maps. Every resource is self-hosted.
 * Strict Content-Security-Policy via `<meta>` (scripts/styles from `'self'` only, `connect-src 'none'`, no forms, no frames) and `Referrer-Policy: no-referrer`.
-* The page never receives applicant data: the only outbound action is a link to heiBOX, opened with `noopener noreferrer`. The link is validated against the allowed host.
+* The page never receives applicant data: applications are sent from the applicant's own e-mail program.
 * All text is inserted with `textContent` (no HTML injection).
 * Data minimisation: the application asks for no photo, date of birth, marital status or sensitive data.
 * Privacy notice in German and English (controller, purposes, legal bases, recipients incl. partner institutions, retention, rights, supervisory authority).
@@ -59,7 +56,7 @@ You must do before going live:
 
 ## 4. Things to confirm in `assets/data.js`
 
-* `contactEmail` – currently the spokesperson's address from the proposal; replace with an RTG office address.
+* `applicationEmail` – the central address for all applications.
 * `deadline` / `deadlineISO` – shows on every position; if `deadlineISO` is set, Apply buttons close automatically after that day.
 * `starts` – experimental and data-analysis positions 2027, modeling positions 2028, following the funding plan in the proposal (Table 7). Adjust to the actual advert.
 * Position texts are condensed from the proposal's work programme; the official job advert (e.g. salary TV-L E13, 65 %) takes precedence – the site deliberately states no salary.

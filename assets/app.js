@@ -29,16 +29,6 @@
     return !isNaN(end) && new Date() > end;
   }
 
-  function safeUploadUrl(u) {
-    if (!u) return null;
-    try {
-      var url = new URL(u);
-      if (url.protocol !== "https:") return null;
-      if (url.hostname !== G.site.allowedUploadHost) return null;
-      return url.href;
-    } catch (e) { return null; }
-  }
-
   /* ---------- tabs ---------- */
   var tabs = [{ id: "overview", label: "Overview" }]
     .concat(G.projects.map(function (p) { return { id: p.id, label: p.code, sub: p.name, hue: p.hue }; }))
@@ -105,6 +95,29 @@
   });
   window.addEventListener("hashchange", function () { show(location.hash.slice(1), true); });
 
+  /* ---------- burger menu (top left) and footer navigation ---------- */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  function setMenu(open) {
+    menu.hidden = !open;
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  burger.addEventListener("click", function () { setMenu(menu.hidden); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !menu.hidden) { setMenu(false); burger.focus(); }
+  });
+  window.addEventListener("hashchange", function () { setMenu(false); });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("#menu a")) setMenu(false);
+  });
+  ["menu-list", "foot-nav"].forEach(function (id) {
+    var ul = document.getElementById(id);
+    tabs.forEach(function (t) {
+      var label = t.sub ? t.label + " – " + t.sub : t.label;
+      ul.appendChild(el("li", null, [el("a", { href: "#" + t.id, "data-nav": t.id, text: label })]));
+    });
+  });
+
   /* ---------- overview: project cards, spokespersons, deadline ---------- */
   var cards = document.getElementById("project-cards");
   G.projects.forEach(function (p) {
@@ -134,10 +147,10 @@
   if (isClosed()) dl.textContent = "Applications closed on " + G.site.deadline + ".";
   else dl.textContent = "Application deadline: " + (G.site.deadline || "to be announced") + ".";
 
-  function avatar(name) {
+  function avatar(name, role) {
     var parts = name.replace(/[^\p{L} -]/gu, "").split(/\s+/).filter(Boolean);
     var ini = (parts[0] ? parts[0][0] : "") + (parts.length > 1 ? parts[parts.length - 1][0] : "");
-    return el("span", { class: "avatar", "aria-hidden": "true", text: ini.toUpperCase() });
+    return el("span", { class: "avatar" + (role ? " role-" + role : ""), "aria-hidden": "true", text: ini.toUpperCase() });
   }
 
   /* ---------- project panels ---------- */
@@ -172,7 +185,7 @@
     var pis = el("div", { class: "cards-3" });
     p.pis.forEach(function (pi) {
       pis.appendChild(el("article", { class: "card person" }, [
-        avatar(pi.name),
+        avatar(pi.name, pi.role),
         el("div", null, [
           el("h3", { text: pi.title + " " + pi.name }),
           el("p", { class: "role-tag role-" + pi.role, text: "Supervises " + G.roles[pi.role].label.toLowerCase() + " position" }),
@@ -190,7 +203,7 @@
     p.positions.forEach(function (pos, idx) {
       var role = G.roles[pos.role];
       var code = refCode(p, pos);
-      var btn = el("button", { type: "button", class: "btn btn-primary", "data-apply": p.id + ":" + pos.role });
+      var btn = el("button", { type: "button", class: "btn btn-primary", "data-apply": code });
       btn.textContent = isClosed() ? "Applications closed" : "Apply for this position";
       if (isClosed()) btn.disabled = true;
 
@@ -231,71 +244,81 @@
     host.appendChild(panel);
   });
 
-  /* ---------- apply page ---------- */
-  var chips = document.getElementById("apply-chips");
+  /* ---------- apply page: choose positions, compose e-mail ---------- */
+  var email = G.site.applicationEmail;
+  var picker = document.getElementById("picker");
+  var boxes = {};
   G.projects.forEach(function (p) {
+    var set = el("fieldset", { class: "pick" }, [el("legend", { text: p.code + " · " + p.name })]);
     p.positions.forEach(function (pos) {
-      chips.appendChild(el("a", { class: "chip " + p.hue, href: "#" + p.id, "data-nav": p.id, text: refCode(p, pos) }));
+      var code = refCode(p, pos);
+      var input = el("input", { type: "checkbox", value: code });
+      input.addEventListener("change", refresh);
+      boxes[code] = input;
+      set.appendChild(el("label", { class: "pick-row role-" + pos.role }, [
+        input,
+        el("span", null, [
+          el("strong", { text: G.roles[pos.role].label }),
+          el("small", { text: code + " · " + pos.supervisor })
+        ])
+      ]));
     });
+    picker.appendChild(set);
   });
+
   var docsList = document.getElementById("docs-list");
   G.requiredDocs.forEach(function (d) {
     docsList.appendChild(el("li", null, [el("strong", { text: d.name }), document.createTextNode(" – " + d.text)]));
   });
-  var mail = document.getElementById("mail-link");
-  mail.textContent = G.site.contactEmail;
-  mail.setAttribute("href", "mailto:" + G.site.contactEmail + "?subject=" + encodeURIComponent("Application received? – reference code"));
-
-  /* ---------- apply dialog ---------- */
-  var dlg = document.getElementById("apply-dialog");
-  var goBtn = document.getElementById("dlg-go");
-  var ack1 = document.getElementById("ack-privacy");
-  var ack2 = document.getElementById("ack-data");
-  var statusEl = document.getElementById("dlg-status");
-  var currentUrl = null;
-
-  function refreshGo() {
-    var ok = !!currentUrl && ack1.checked && ack2.checked && !isClosed();
-    goBtn.classList.toggle("is-disabled", !ok);
-    goBtn.setAttribute("aria-disabled", ok ? "false" : "true");
-    goBtn.setAttribute("href", ok ? currentUrl : "#");
-  }
-  ack1.addEventListener("change", refreshGo);
-  ack2.addEventListener("change", refreshGo);
-  goBtn.addEventListener("click", function (e) {
-    if (goBtn.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
-    setTimeout(function () { dlg.close(); }, 150);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mail]"), function (a) {
+    a.textContent = email;
+    a.setAttribute("href", "mailto:" + email);
   });
 
-  function openDialog(projectId, role) {
-    var p = G.projects.filter(function (x) { return x.id === projectId; })[0];
-    var pos = p && p.positions.filter(function (x) { return x.role === role; })[0];
-    if (!pos) return;
-    var code = refCode(p, pos);
-    document.getElementById("dlg-code").textContent = "Reference code " + code;
-    document.getElementById("dlg-title").textContent = p.name + " – " + G.roles[role].label + " researcher";
-    document.getElementById("dlg-sub").textContent = "Main supervisor: " + pos.supervisor + ". " + G.starts[role] + ".";
-    document.getElementById("dlg-filename").textContent = "Lastname_Firstname_" + code + "_CV.pdf";
-    var ul = document.getElementById("dlg-docs");
-    clear(ul);
-    G.requiredDocs.forEach(function (d) {
-      ul.appendChild(el("li", null, [el("strong", { text: d.name }), document.createTextNode(" (PDF) – file ending “_" + d.file + ".pdf”")]));
-    });
-    ack1.checked = false; ack2.checked = false;
-    currentUrl = safeUploadUrl(pos.upload);
-    statusEl.textContent = currentUrl ? "" : "The upload for this position is not open yet. Please check back soon or contact " + G.site.contactEmail + ".";
-    statusEl.className = "dlg-status" + (currentUrl ? "" : " warn");
-    refreshGo();
-    if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+  var send = document.getElementById("send");
+  var ack = document.getElementById("ack-privacy");
+  var subjectEl = document.getElementById("subject");
+  var statusEl = document.getElementById("status");
+  var mailUrl = null;
+
+  function selected() {
+    return Object.keys(boxes).filter(function (c) { return boxes[c].checked; });
   }
+
+  function refresh() {
+    var codes = selected();
+    var subject = "Application RTG 3251: " + (codes.length ? codes.join(", ") : "[position codes]");
+    subjectEl.textContent = subject;
+    var lines = ["Dear selection committee,", "", "I am applying for the following position(s) in RTG 3251:"];
+    G.projects.forEach(function (p) {
+      p.positions.forEach(function (pos) {
+        var c = refCode(p, pos);
+        if (boxes[c].checked) lines.push("- " + c + ": " + p.name + ", " + G.roles[pos.role].label);
+      });
+    });
+    lines.push("", "My documents are attached as PDF.", "", "Kind regards,", "");
+    var ok = codes.length > 0 && ack.checked && !isClosed();
+    mailUrl = ok ? "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\r\n")) : null;
+    send.classList.toggle("is-disabled", !ok);
+    send.setAttribute("aria-disabled", ok ? "false" : "true");
+    send.setAttribute("href", ok ? mailUrl : "#apply");
+    statusEl.textContent = isClosed() ? "Applications are closed." :
+      !codes.length ? "Select at least one position above." :
+      !ack.checked ? "Please confirm that you have read the privacy notice." :
+      "Remember to attach your PDF before sending.";
+  }
+  ack.addEventListener("change", refresh);
+  send.addEventListener("click", function (e) { if (!mailUrl) e.preventDefault(); });
 
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-apply]");
-    if (b) { var s = b.getAttribute("data-apply").split(":"); openDialog(s[0], s[1]); }
+    if (!b) return;
+    var code = b.getAttribute("data-apply");
+    if (boxes[code]) boxes[code].checked = true;
+    refresh();
+    go("apply");
   });
-  dlg.addEventListener("click", function (e) {
-    if (e.target === dlg) dlg.close();   // click on backdrop
-  });
+  refresh();
 
   /* ---------- start ---------- */
   show(location.hash.slice(1) || "overview", false);

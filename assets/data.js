@@ -1,12 +1,7 @@
 /*
  * ============================================================================
  *  RTG 3251 "From Omics to Mechanisms" – site content & configuration
- *  Edit this file only; no other file needs to change for routine updates.
- *
- *  upload:   heiBOX (Seafile) *upload link* for that position, e.g.
- *            "https://heibox.uni-heidelberg.de/u/d/xxxxxxxxxxxxxxxxxx/"
- *            Leave "" until the link exists (the Apply button then shows
- *            "opening soon"). Only links on heibox.uni-heidelberg.de are accepted.
+ *  Routine updates (deadline, e-mail address, project texts) are made here.
  * ============================================================================
  */
 window.GRK = {
@@ -15,10 +10,9 @@ window.GRK = {
     short: "RTG 3251",
     subtitle: "DFG Research Training Group · Heidelberg University / BioQuant",
     fundingPeriod: "2027–2031",
-    contactEmail: "dirk.grimm@bioquant.uni-heidelberg.de", // TODO: replace with RTG office address
+    applicationEmail: "jobs.grimmlab@bioquant.uni-heidelberg.de", // central address for all applications
     deadline: "",            // e.g. "31 January 2027" – leave "" to show "to be announced"
-    deadlineISO: "",         // optional, e.g. "2027-01-31" – closes the Apply buttons after that day
-    allowedUploadHost: "heibox.uni-heidelberg.de"
+    deadlineISO: "",         // optional, e.g. "2027-01-31" – closes applications after that day
   },
 
   roles: {
@@ -67,15 +61,15 @@ window.GRK = {
       ],
       positions: [
         {
-          role: "EXP", supervisor: "Karsten Rippe", upload: "",
+          role: "EXP", supervisor: "Karsten Rippe",
           text: "Dissect how telomere maintenance mechanisms (ALT, MYCN) are switched on over time. You will run time-course experiments in inducible cell-line systems with single-cell multi-omics (scRNA-seq, scATAC-seq, ALT-FISH) and co-culture them with NK cells, T cells and macrophages to test how the microenvironment shapes clonal evolution – delivering the parameters for the spatial models."
         },
         {
-          role: "DAT", supervisor: "Carl Herrmann", upload: "",
+          role: "DAT", supervisor: "Carl Herrmann",
           text: "Integrate Xenium spatial transcriptomics with single-cell RNA and chromatin data into a multi-layered map of tumor evolution: clonal deconvolution, transcription-factor activity mapped onto tissue, cell–cell communication and niche analysis – with strong emphasis on reproducible, well-documented pipelines."
         },
         {
-          role: "MOD", supervisor: "Thomas Höfer", upload: "",
+          role: "MOD", supervisor: "Thomas Höfer",
           text: "Extend a validated population-genetics framework of tumor evolution into space with agent-based models of clonal expansion, TMM heterogeneity and niche-dependent fitness. Models are parameterized with data from the team and validated on paired pre-/post-treatment samples in three integration cycles."
         }
       ]
@@ -97,15 +91,15 @@ window.GRK = {
       ],
       positions: [
         {
-          role: "EXP", supervisor: "Ilka Bischofs", upload: "",
+          role: "EXP", supervisor: "Ilka Bischofs",
           text: "Monitor metabolites and proteome composition of dormant and reviving spores over time with shotgun proteomics and targeted LC-MS/MS metabolomics, perturb revival with inhibitors, nutrient spike-ins and mutants from a barcoded deletion library, and add redox-reporter assays and single-spore time-lapse microscopy."
         },
         {
-          role: "DAT", supervisor: "Simon Anders", upload: "",
+          role: "DAT", supervisor: "Simon Anders",
           text: "Develop a Bayesian method that infers the order in which enzymes and metabolites appear from sparse, noisy omics time series – with proper uncertainty quantification, GPU-accelerated MCMC, handling of mass-spectrometry dropouts and the B. subtilis metabolic network as prior."
         },
         {
-          role: "MOD", supervisor: "Sven Sahle", upload: "",
+          role: "MOD", supervisor: "Sven Sahle",
           text: "Adapt flux balance analysis to the non-steady state of metabolic restart from dormancy, and build a detailed kinetic model of L-alanine uptake, glycolysis and TCA cycle. Redox markers in the model bridge high-resolution reporter data and low-resolution omics, producing predictions for the experiments."
         }
       ]
@@ -127,15 +121,15 @@ window.GRK = {
       ],
       positions: [
         {
-          role: "EXP", supervisor: "Lisa Gölz & Dirk Grimm", upload: "",
+          role: "EXP", supervisor: "Lisa Gölz & Dirk Grimm",
           text: "Screen and validate AAV capsid libraries in hiPSC-derived cardiomyocytes, 3D heart organoids, zebrafish embryos and mouse hearts; establish a new macrophage-containing human heart organoid platform; and couple time-resolved transduction kinetics to single-cell transcriptomics."
         },
         {
-          role: "DAT", supervisor: "Dirk Grimm", upload: "",
+          role: "DAT", supervisor: "Dirk Grimm",
           text: "Analyze large next-generation-sequencing biodistribution datasets across species plus new time-resolved capsid-library screens and scRNA-seq, using a proprietary AAV construct that reads out both DNA delivery and mRNA transcription; use AI pipelines for rational library design and rank candidate vectors."
         },
         {
-          role: "MOD", supervisor: "Frederik Graw", upload: "",
+          role: "MOD", supervisor: "Frederik Graw",
           text: "Build population- and cell-based models of virus–host interactions – viral fitness, competition, multiple tissue compartments, host immunity – and fit them to multi-species data with logic-based and machine-learning methods (e.g. invertible and physics-informed neural networks) to predict tissue-specific capsids."
         }
       ]
@@ -157,15 +151,15 @@ window.GRK = {
       ],
       positions: [
         {
-          role: "EXP", supervisor: "Sinem K. Saka", upload: "",
+          role: "EXP", supervisor: "Sinem K. Saka",
           text: "Generate the high-resolution multiplexed imaging datasets that anchor the project – SABER-FISH, Immuno-SABER and Light-Seq – profiling RNA and protein localization across neuronal maturation and perturbations, then validate model predictions in tissue samples and multicellular 3D models."
         },
         {
-          role: "DAT", supervisor: "Denis Schapiro", upload: "",
+          role: "DAT", supervisor: "Denis Schapiro",
           text: "Benchmark and extend open-source tools (building on MCMICRO) for subcellular feature extraction, segmentation and molecule localization, and develop a “cellular panoramic view” in which each cell is a reference frame for mapping membrane and subcellular markers across a tissue."
         },
         {
-          role: "MOD", supervisor: "Britta Velten", upload: "",
+          role: "MOD", supervisor: "Britta Velten",
           text: "Develop statistical and generative models (building on MOFA, MEFISTO and FISHFactor) that use subcellular distribution patterns to characterize cell heterogeneity and predict localization mechanisms, including principled handling of segmentation uncertainty."
         }
       ]
@@ -187,15 +181,15 @@ window.GRK = {
       ],
       positions: [
         {
-          role: "EXP", supervisor: "Vytaute Starkuvienė-Erfle", upload: "",
+          role: "EXP", supervisor: "Vytaute Starkuvienė-Erfle",
           text: "Validate newly identified pseudogene–parental-gene pairs that regulate intracellular trafficking with CRISPR-Cas9 editing and RNAi, time-resolved single-cell imaging, PETFish and array-based microscopy screening – and later AAV-mediated perturbation in 3D cultures and mice."
         },
         {
-          role: "DAT", supervisor: "Dirk Grimm", upload: "",
+          role: "DAT", supervisor: "Dirk Grimm",
           text: "Develop bioinformatics tools to design shRNAs and gRNAs for AAV delivery and, with the modeling team, deep-learning pipelines (CNNs, U-Nets) to evaluate live-cell and single-molecule FISH images in 2D and 3D – with FAIR process documentation throughout."
         },
         {
-          role: "MOD", supervisor: "Stefan Kallenberger", upload: "",
+          role: "MOD", supervisor: "Stefan Kallenberger",
           text: "Build ODE models of coding/non-coding RNA cross-regulation, estimate parameters by maximum likelihood, discriminate competing mechanistic hypotheses, and explain how pseudogenes shape cell-to-cell variability – with predictions tested experimentally."
         }
       ]
