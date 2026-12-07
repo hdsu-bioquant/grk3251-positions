@@ -58,8 +58,8 @@ You must do before going live:
 
 * `applicationEmail` – the central address for all applications.
 * `deadline` / `deadlineISO` – shows on every position; if `deadlineISO` is set, Apply buttons close automatically after that day.
-* `starts` – experimental and data-analysis positions 2027, modeling positions 2028, following the funding plan in the proposal (Table 7). Adjust to the actual advert.
-* Position texts are condensed from the proposal's work programme; the official job advert (e.g. salary TV-L E13, 65 %) takes precedence – the site deliberately states no salary.
+* `starts` – experimental and data-analysis positions start on 1 April 2027, modeling positions in 2028.
+* Position texts are condensed from the proposal's work programme; the official job advert (e.g. salary TV-L E13, 65 %) takes precedence. The site states 65 % E13 TV-L.
 * PI descriptions use only what the proposal states (titles, research areas); add photos or personal pages if wanted.
 
 ## 5. Local preview

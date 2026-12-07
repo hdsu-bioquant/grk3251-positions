@@ -178,3 +178,11 @@ main:focus { outline: none; }
 .legal .lang-sep { border: 0; border-top: 2px solid var(--line); margin: 3em 0; }
 .legal .todo { background: #fff3e6; border: 1px solid #f2c9a0; padding: 1px 6px; color: #9a3412; font-weight: 700; }
 .noscript { padding: 20px 22px; background: #fff3e6; }
+
+/* partner logos */
+.partners img[src$="bioquant-logo.png"], .partners img[src$="ukhd-logo.png"], .partners img[src$="dkfz-logo.png"], .partners img[src$="embl-logo.png"] { height: 64px; width: auto; max-width: 220px; object-fit: contain; }
+.bq { flex: none; margin-left: auto; }
+.bq img { display: block; height: 48px; width: auto; max-width: 180px; object-fit: contain; }
+.terms { font-weight: 700; }
+@media (max-width: 640px) { .bq img { height: 28px; max-width: 80px; } }
+.partners img[src$="ukhd-logo.png"] { height: 100px; }

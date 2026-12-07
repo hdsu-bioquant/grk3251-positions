@@ -222,6 +222,7 @@
         el("ul", { class: "pos-meta" }, [
           el("li", { text: G.starts[pos.role] }),
           el("li", { text: "4-year position at Heidelberg University" }),
+          el("li", { text: "Salary: 65% E13 TV-L" }),
           el("li", { text: "Application deadline: " + (G.site.deadline || "to be announced") })
         ]),
         btn

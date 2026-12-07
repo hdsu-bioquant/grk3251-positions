@@ -11,8 +11,8 @@ window.GRK = {
     subtitle: "DFG Research Training Group · Heidelberg University / BioQuant",
     fundingPeriod: "2027–2031",
     applicationEmail: "jobs.grimmlab@bioquant.uni-heidelberg.de", // central address for all applications
-    deadline: "",            // e.g. "31 January 2027" – leave "" to show "to be announced"
-    deadlineISO: "",         // optional, e.g. "2027-01-31" – closes applications after that day
+    deadline: "17 January 2027",
+    deadlineISO: "2027-01-17", // closes applications after that day
   },
 
   roles: {
@@ -36,10 +36,9 @@ window.GRK = {
     }
   },
 
-  // Start dates follow the funding plan: experiments and data analysis in year 1, modeling one year later.
   starts: {
-    EXP: "Planned start: 2027",
-    DAT: "Planned start: 2027",
+    EXP: "Start: 1 April 2027",
+    DAT: "Start: 1 April 2027",
     MOD: "Planned start: 2028"
   },
 
